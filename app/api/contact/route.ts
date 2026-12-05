@@ -20,6 +20,8 @@ export async function POST(request: Request) {
       case 'traders':
         toEmail = 'contact@rna-ksa.com';
         break;
+      case 'transport':
+        toEmail = 'transport@rna-ksa.com';
       case 'travels':
         toEmail = 'travels@rna-ksa.com';
         break;

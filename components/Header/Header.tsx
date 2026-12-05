@@ -14,6 +14,7 @@ const navLinks = [
   { name: "RNA Condotel", path: "/rna-condotels" },
   { name: "RNA Production", path: "/rna-production" },
   { name: "RNA Services", path: "/rna-services" },
+  { name: "RNA Transport", path: "/rna-transport" },
 ];
 
 const Header = () => {

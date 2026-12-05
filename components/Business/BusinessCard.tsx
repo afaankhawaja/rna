@@ -7,6 +7,7 @@ interface BusinessCardProps {
   overlay?: string;
   logo?: string;
   url?:string;
+  className?: string;
 }
 
 const BusinessCard = ({
@@ -14,18 +15,20 @@ const BusinessCard = ({
   image,
   overlay = "bg-black/40",
   logo = "/placeholder-logo.png",
-  url='/'
+  url='/',
+  className = ""
 }: BusinessCardProps) => {
   return (
     <div
-      className="
+      className={`
+      ${className}
       group
       relative
       overflow-hidden
       h-[300px]
       md:h-[620px]
       cursor-pointer
-      "
+      `}
     >
       <a href={url}>
       {/* Background */}

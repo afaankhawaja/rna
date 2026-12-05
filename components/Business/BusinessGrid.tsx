@@ -46,6 +46,15 @@ const BusinessGrid = () => {
           url="/rna-production"
         />
 
+        <BusinessCard
+          title="Transport"
+          image="/assets/images/transport-1.webp"
+          overlay="bg-cyan-900/50"
+          logo="/assets/images/RNA-Transport-02.png"
+          url="/rna-transport"
+          className="md:col-span-2"
+        />
+
       </div>
 
     </section>
