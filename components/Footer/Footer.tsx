@@ -14,7 +14,8 @@ const Footer = () => {
   const pathname = usePathname();
 
   // Default contact info
-  const phone = PHONE_DISPLAY;
+  let phone = PHONE_DISPLAY;
+  let phoneTel = PHONE_TEL;
   let email = "contact@rna-ksa.com";
   let facebookLink = "https://www.facebook.com/profile.php?id=61594794484647";
   let instagramLink = "https://www.instagram.com/rna__traders/";
@@ -22,6 +23,10 @@ const Footer = () => {
   // Update contact info based on the current page
   if (pathname === "/rna-travels") {
     email = "travels@rna-ksa.com";
+  } else if (pathname === "/rna-transport") {
+    email = "transport@rna-ksa.com";
+    phone = "+966 58 329 9780";
+    phoneTel = "+966583299780";
   } else if (pathname === "/rna-services") {
     email = "services@rna-ksa.com";
   } else if (pathname === "/rna-condotels") {
@@ -130,6 +135,12 @@ const Footer = () => {
               </li>
 
               <li>
+                <Link href="/rna-transport" className="hover:text-(--neutral-white) transition">
+                  RNA Transport
+                </Link>
+              </li>
+
+              <li>
                 <Link href="#contact" className="hover:text-(--neutral-white) transition">
                   Contact
                 </Link>
@@ -151,7 +162,7 @@ const Footer = () => {
 
               <p>8376 Hail St. Al Baghdadia, Jeddah, Saudi Arabia </p>
 
-              <p><a href={`tel:${PHONE_TEL}`} className="hover:text-(--neutral-white) transition">{phone}</a></p>
+              <p><a href={`tel:${phoneTel}`} className="hover:text-(--neutral-white) transition">{phone}</a></p>
 
               <p>{email}</p>
 

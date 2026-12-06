@@ -1,6 +1,6 @@
 import Image from "next/image";
 import dynamic from "next/dynamic";
-const ContactForm = dynamic(() => import("./components/ContactForm"));
+const ContactTabs = dynamic(() => import("./components/ContactTabs"));
 
 import type { Metadata } from "next";
 
@@ -91,22 +91,12 @@ export default function RnaTransportPage() {
 
         <div className="max-w-6xl mx-auto relative z-10">
           <h2 className="text-3xl md:text-4xl text-white font-medium mb-12 uppercase tracking-wide">
-            Contact For More Information
+            Book Your Ride
           </h2>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
-            <ContactForm />
-            <div className="w-full min-h-[400px] lg:min-h-full rounded-lg overflow-hidden shadow-2xl relative">
-              <iframe
-                src="https://maps.google.com/maps?q=21.5076533,39.1768468&hl=en&z=14&output=embed"
-                className="absolute inset-0 w-full h-full border-0"
-                allowFullScreen={true}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              ></iframe>
-            </div>
-          </div>
+          <ContactTabs />
         </div>
       </section>
     </main>
   );
 }
+
