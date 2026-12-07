@@ -18,7 +18,7 @@ export default function RnaTransportPage() {
       {/* Hero Section */}
       <section className="relative w-full min-h-[60vh] md:min-h-[75vh] flex flex-col items-center justify-end bg-black pb-20 md:pb-28">
         <Image
-          src="/assets/images/transport-1.webp"
+          src="/assets/images/transport-3.jpg"
           alt="Transport Background"
           fill
           className="object-cover opacity-60"

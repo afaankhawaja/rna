@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import SectionContainer from "../Shared/SectionContainer";
 
 const services = [
   {
@@ -37,7 +38,8 @@ const services = [
 const BusinessGrid = () => {
   return (
     <section id="services" className="bg-white py-12 md:py-20">
-      <div className="flex w-full flex-col gap-16 px-9 md:gap-20">
+      <SectionContainer>
+        <div className="flex w-full flex-col gap-16 md:gap-20">
         {services.map((s, i) => (
           <div
             key={s.title}
@@ -78,7 +80,8 @@ const BusinessGrid = () => {
             </div>
           </div>
         ))}
-      </div>
+        </div>
+      </SectionContainer>
     </section>
   );
 };

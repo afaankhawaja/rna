@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import DatePicker from "./DatePicker";
+import TimePicker from "./TimePicker";
 import { BANK_DETAILS, CARS, PARKING_NOTE, ROUTES, type CarId } from "../data";
 
 const MAX_FILE_MB = 4;
@@ -15,6 +16,7 @@ const optClass = "bg-[var(--deep-teal)] text-white";
 
 export default function BookingForm() {
   const [date, setDate] = useState("");
+  const [time, setTime] = useState("");
   const [routeId, setRouteId] = useState("");
   const [carId, setCarId] = useState<CarId | "">("");
   const [method, setMethod] = useState<"bank" | "cash">("bank");
@@ -63,6 +65,7 @@ export default function BookingForm() {
     setFormError("");
     setStatus("idle");
     if (!date) return setFormError("Please select a date.");
+    if (!time) return setFormError("Please select a time.");
     if (!routeId) return setFormError("Please select a route.");
     if (!carId) return setFormError("Please select a car.");
     if (method === "bank" && !file) {
@@ -74,6 +77,7 @@ export default function BookingForm() {
     const fd = new FormData(form);
     fd.set("sourcePage", "transport");
     fd.set("date", date);
+    fd.set("time", time);
     fd.set("routeId", routeId);
     fd.set("carId", carId);
     fd.set("paymentMethod", method);
@@ -89,6 +93,7 @@ export default function BookingForm() {
         setTimeout(() => setJustBooked(false), 4000);
         form.reset();
         setDate("");
+        setTime("");
         setRouteId("");
         setCarId("");
         setFile(null);
@@ -128,8 +133,8 @@ export default function BookingForm() {
           <DatePicker value={date} onChange={setDate} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="time" className={labelClass}>Time</label>
-          <input name="time" id="time" type="time" className={`${inputClass} scheme-dark`} required />
+          <label className={labelClass}>Time</label>
+          <TimePicker value={time} onChange={setTime} className={inputClass} />
         </div>
       </div>
 

@@ -18,7 +18,7 @@ export default function RnaTravelsPage() {
       {/* Hero Section */}
       <section className="relative w-full min-h-[60vh] md:min-h-[75vh] flex flex-col items-center justify-end bg-black pb-20 md:pb-28">
         <Image
-          src="/assets/images/flight-1.jpg"
+          src="/assets/images/flight-2.jpg"
           alt="Flight Background"
           fill
           className="object-cover opacity-60"
